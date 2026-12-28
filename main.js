@@ -21,12 +21,14 @@ if(document.body.dataset.page==='home'){
 const filters=all('[data-filter]');
 if(filters.length){
   const papers=all('.paper');
+  const groups=all('.paper-group');
   function filterPapers(){
     const value=new URLSearchParams(location.search).get('type');
     const kind=filters.some(b=>b.dataset.filter===value)?value:'all';
     for(const paper of papers){
       paper.hidden=!(kind==='all'||(kind==='selected' ? paper.dataset.selected==='true':paper.dataset.type===kind));
     }
+    for(const group of groups) group.hidden=!group.querySelector('.paper:not([hidden])');
     for(const button of filters) button.setAttribute('aria-pressed',String(kind===button.dataset.filter));
     const language=new URL($('#language').href);
     language.search=kind==='all'?'':'?type='+kind;
